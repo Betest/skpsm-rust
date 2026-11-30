@@ -17,22 +17,31 @@ uploads it over FTP, all from a desktop app or the command line.
 
 | Platform | File | Notes |
 |----------|------|-------|
-| Linux (x86_64) | [SkPSM-0.1.0-x86_64.AppImage](https://github.com/Betest/skpsm-rust/releases/latest) | Runs without installing |
+| Linux (x86_64) | [SkPSM-0.2.0-x86_64.AppImage](https://github.com/Betest/skpsm-rust/releases/latest) | Runs without installing |
 | Windows | coming soon | — |
 
 ### AppImage
 
 ```
-chmod +x SkPSM-0.1.0-x86_64.AppImage
-./SkPSM-0.1.0-x86_64.AppImage
+chmod +x SkPSM-0.2.0-x86_64.AppImage
+./SkPSM-0.2.0-x86_64.AppImage
 ```
 
-The desktop app has tabs for Mods, Build & Deploy, BodySlide, PS4 / Game and
-Settings. The `skpsm` CLI is bundled too.
+The desktop app has tabs for Mods, Build & Deploy, BodySlide, Graphics,
+PS4 / Game and Settings. The `skpsm` CLI is bundled too.
 
-SHA-256 (v0.1.0):
+SHA-256 (v0.2.0):
 
-`041f57a0dcaf548b8864413b2f8864fbbba2f9e651dca6cb75762172cc8fe395`
+`5615d3832b6c522e2f58761a47eaa5db6c045f39024658dcaa22e6317a4e986d`
+
+### New in 0.2.0
+
+- **Graphics presets**: pick or tune a preset in the Graphics tab and `build`
+  bakes it into the game's shaders (tone mapping, grading, sharpening, film
+  grain). A sharper TAA and motion blur are experimental.
+- **SkyUI's Mod Configuration Menu** lists mods and opens their pages.
+- **Strange Runes** (po3) works on the PS4.
+- OSE 0.31.0. Full list in [CHANGELOG.md](CHANGELOG.md).
 
 ## OSE plugin
 
@@ -40,8 +49,9 @@ Mods that need SKSE work through **OSE** (Orbis Script Extender), our GoldHEN
 plugin for the PS4. Download `ose.prx` from the [latest
 release](https://github.com/Betest/skpsm-rust/releases/latest), put it in
 `/data/GoldHEN/plugins/` on the console and enable it in
-`/data/GoldHEN/plugins.ini` — or let `skpsm deploy` do both when `[goldhen]
-ose_local` in `config.ini` points to your local copy. Built with the OpenOrbis
+`/data/GoldHEN/plugins.ini` — or let `skpsm deploy` do both: drop `ose.prx`
+into the workspace's `goldhen-plugins/` folder (next to `afr.prx`), or point
+`[goldhen] ose_local` in `config.ini` at your copy. Built with the OpenOrbis
 toolchain and the GoldHEN Plugins SDK. GPL-3.0; the source is attached to the
 release.
 
@@ -58,13 +68,17 @@ Three pieces stand in for the PC tools mods depend on:
 ## Known issues
 
 - **Skyrim AIO + hair physics**: this combination can crash the game on load. If it
-  happens, disable that OSE step once, from your PC:
+  happens, turn hair physics off by creating an empty file named `hair_off` in
+  `/data/ose/` on the PS4. Any FTP client works (e.g. FileZilla, port 2121), or
+  run this once from your PC:
 
   ```
-  curl -T /dev/null ftp://IP-PS4:2121/data/ose/hair_off
+  curl -T /dev/null "ftp://<PS4-IP>:2121/data/ose/hair_off"
   ```
 
-  Delete the file from the console to turn hair physics back on.
+  Replace `<PS4-IP>` with your console's IP address, e.g. `192.168.1.20`
+  (on the PS4: Settings → Network → View Connection Status). Delete the file from the
+  console to turn hair physics back on.
 
 ## Website
 
